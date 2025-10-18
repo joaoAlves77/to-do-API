@@ -18,10 +18,36 @@ export const add = async (req: Request, res: Response) => {
   }
 }
 
-export const update = (req: Request, res: Response) => {
-  
+export const update = async (req: Request, res: Response) => {
+  const id = req.params.id;
+
+  let todo = await Todo.findByPk(id);
+  if(todo) {
+    
+    if(req.body.title) {
+      todo.title = req.body.title;
+    }
+
+    if(req.body.done) {
+      switch(req.body.done.toLowerCase()) {
+        case 'true':
+        case '1':
+          todo.done = true;
+          break;
+        case 'false':
+        case '0':
+          todo.done = false;
+          break;
+      }
+    }
+
+    await todo.save();
+    res.json({ item: todo });
+  } else {
+    res.json({ error: 'Tarefa não encontrada' });
+  }
 }
 
-export const remove = (req: Request, res: Response) => {
+export const remove = async (req: Request, res: Response) => {
 
 }
