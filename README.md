@@ -1,5 +1,7 @@
 # to-do-API
 
+https://github.com/user-attachments/assets/54d35dc6-59cf-4630-b073-d9d233376596
+
 Uma API simples de tarefas (to-do) construída com Node.js, TypeScript, Express e Sequelize (Postgres).
 
 Este projeto expõe endpoints REST para listar, criar, atualizar e remover tarefas. Serve como uma base para pequenos projetos ou como ponto de partida para aprender integração entre Express + Sequelize + Postgres em TypeScript.
